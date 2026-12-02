@@ -1,0 +1,28 @@
+# Name shown in the "Actions" tab on GitHub
+name: First Workflow
+
+# TRIGGER: what starts this workflow.
+# workflow_dispatch = manual run only (via the "Run workflow" button
+# in the Actions tab, the GitHub CLI, or the API).
+on: workflow_dispatch
+
+# JOBS: a workflow has one or more jobs.
+# Jobs run in parallel by default unless you add `needs:` to order them.
+jobs:
+  # JOB ID: a name you choose (not a reserved keyword).
+  # Use lowercase letters, numbers, hyphens or underscores.
+  first-job:
+    # RUNNER: the virtual machine the job runs on.
+    # ubuntu-latest = GitHub-hosted Ubuntu Linux.
+    runs-on: ubuntu-latest
+
+    # STEPS: run in order, top to bottom, on the same runner.
+    # If one step fails, the remaining steps are skipped by default.
+    steps:
+      # Step 1: `run` executes a shell command
+      - name: Print greeting
+        run: echo "Hello World!"
+
+      # Step 2
+      - name: Print goodbye
+        run: echo "Done - bye!"
