@@ -26,3 +26,9 @@ jobs:
       # Step 2
       - name: Print goodbye
         run: echo "Done - bye!"
+
+      # Step 3: `|` lets one step run several commands, one per line
+      - name: Print multi-line commands
+        run : |
+            echo "First output"
+            echo "Second output"
